@@ -1,0 +1,105 @@
+<style>
+    /* Estilo para dar uma cara de formulário administrativo */
+    .form-container {
+        padding: 25px;
+        background: #fff;
+        height: 100%;
+    }
+    
+    .field label {
+        color: #154273;
+        text-transform: uppercase;
+        font-size: 10px;
+        margin-bottom: 5px;
+    }
+
+    .row {
+        margin-bottom: 20px;
+    }
+
+    input::placeholder {
+        color: #ccc;
+        font-weight: normal;
+        font-size: 12px;
+    }
+
+    .finance-section {
+        background: #f8f9fa;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="tabs-bar">
+    <div class="tab active">Gestão de Estoque - Cadastro Detalhado</div>
+</div>
+
+<div class="pdv-container">
+    <div class="main-panel">
+        <div class="panel-header">Informações do Produto</div>
+        
+        <div class="form-container">
+            <div class="row">
+                <div class="field" style="flex: 2;">
+                    <label>Descrição / Nome do Produto</label>
+                    <input type="text" id="cad-nome" placeholder="Ex: Arroz Tio Urbano 5kg">
+                </div>
+                <div class="field" style="flex: 1;">
+                    <label>Código de Barras / EAN</label>
+                    <input type="text" id="cad-codigo" placeholder="789...">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Categoria (ID ou Nome)</label>
+                    <input type="text" id="cad-categoria" placeholder="Ex: Mercearia">
+                </div>
+                <div class="field">
+                    <label>Unidade</label>
+                    <input type="text" id="cad-unidade" placeholder="UN, KG, LT, FD">
+                </div>
+                <div class="field">
+                    <label>Estoque Mínimo (Alerta)</label>
+                    <input type="number" id="cad-estoque-min" value="5">
+                </div>
+            </div>
+
+            <div class="row finance-section">
+                <div class="field">
+                    <label style="color: #c0392b;">Preço de Custo (R$)</label>
+                    <input type="number" id="cad-preco-custo" step="0.01" placeholder="0.00" style="border-color: #f5b7b1;">
+                </div>
+                <div class="field">
+                    <label style="color: #27ae60;">Preço de Venda (R$)</label>
+                    <input type="number" id="cad-preco" step="0.01" placeholder="0.00" style="border-color: #abebc6;">
+                </div>
+                <div class="field">
+                    <label>Quantidade Inicial</label>
+                    <input type="number" id="cad-estoque" placeholder="0" value="0">
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; display: flex; gap: 15px;">
+                <button onclick="salvarNovoProduto()" class="action-btn btn-finish" style="flex: 1.5; height: 55px; font-size: 14px;">
+                    💾 GRAVAR PRODUTO NO BANCO (F10)
+                </button>
+                <button onclick="carregarPagina('venda')" class="action-btn btn-cancel" style="flex: 1; background: #7f8c8d; border-color: #6a7677; height: 55px; font-size: 14px;">
+                    🚪 VOLTAR / CANCELAR (ESC)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="side-panel">
+        <div class="shortcuts">
+            <label>Dica do Sistema:</label>
+            <p style="font-size: 10px; color: #666; margin-top: 5px;">
+                O preço de custo é usado para calcular seu lucro nos relatórios financeiros. 
+                Certifique-se de cadastrar o Código de Barras corretamente para agilizar a venda.
+            </p>
+        </div>
+    </div>
+</div>

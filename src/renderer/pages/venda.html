@@ -1,0 +1,127 @@
+<style>
+    /* Ajustes específicos para a tela de PDV que não estavam no base */
+    .status-bar {
+        background: #f0f0f0;
+        border-top: 1px solid #808080;
+        padding: 5px 10px;
+        display: flex;
+        justify-content: space-between;
+        color: #333;
+    }
+
+    .summary-box {
+        background: #fff;
+        border: 2px solid #808080;
+        padding: 15px;
+        margin-bottom: 10px;
+        box-shadow: inset 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+    /* Estilo para as sugestões do autocomplete */
+    .autocomplete-list {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border: 1px solid #808080;
+        z-index: 1000;
+        max-height: 200px;
+        overflow-y: auto;
+        display: none;
+        box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    }
+
+    #unit-price-preview {
+        background: #e9e9e9;
+        color: #154273;
+        text-align: right;
+        border: 1px solid #7f9db9;
+    }
+</style>
+
+<div class="tabs-bar">
+    <div class="tab active">Venda de Mercadorias - Terminal de Caixa</div>
+</div>
+
+<div class="pdv-container">
+    <div class="main-panel">
+        <div class="panel-header">Lançamento de Itens</div>
+        
+        <div class="input-section">
+            <div class="row">
+                <div class="field" style="flex: 3; position: relative;">
+                    <label>Código de Barras ou Nome (Filtro Inteligente)</label>
+                    <input type="text" id="barcode-input" autocomplete="off" placeholder="Passe o leitor ou digite o nome...">
+                    
+                    <div id="autocomplete-suggestions" class="autocomplete-list"></div>
+                </div>
+                
+                <div class="field" style="flex: 0.8;">
+                    <label>Qtd.</label>
+                    <input type="number" id="qty-input" value="1" min="1">
+                </div>
+                
+                <div class="field" style="flex: 1;">
+                    <label>Preço Unit.</label>
+                    <input type="text" id="unit-price-preview" readonly tabindex="-1">
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th width="5%">#</th>
+                        <th width="15%">Cód. Barras</th>
+                        <th>Descrição do Produto</th>
+                        <th width="8%" style="text-align: center;">Unid.</th>
+                        <th width="15%" style="text-align: center;">Quantidade</th> 
+                        <th width="12%">Unitário</th>
+                        <th width="12%">Total</th>
+                        <th width="5%" style="text-align: center;">X</th> 
+                    </tr>
+                </thead>
+                <tbody id="cart-table-body">
+                    </tbody>
+            </table>
+        </div>
+        
+        <div class="status-bar">
+            <span>Itens no carrinho: <strong id="total-itens">0</strong></span>
+            <span>Empresa: <strong>Demo ERP</strong> | Operador: <strong>Admin</strong></span>
+        </div>
+    </div>
+
+    <div class="side-panel">
+        <div class="led-display">
+            <div class="led-label">Total a Pagar</div>
+            <div class="led-value">R$ <span id="subtotal">0.00</span></div>
+        </div>
+
+        <div class="summary-box">
+            <div class="row" style="margin-bottom: 10px;">
+                <label>Desconto (R$):</label>
+                <input type="number" id="venda-desconto" value="0.00" step="0.01" style="text-align: right; color: #d32f2f; font-size: 18px;">
+            </div>
+            <hr style="margin-bottom: 10px; border: 0; border-top: 1px dashed #ccc;">
+            <div class="row">
+                <label>Valor Líquido:</label>
+                <div id="valor-liquido" style="font-size: 24px; font-weight: bold; text-align: right; width: 100%; color: #2e7d32;">R$ 0,00</div>
+            </div>
+        </div>
+
+        <button id="btn-finalizar" class="action-btn btn-finish" style="height: 60px; margin-bottom: 5px;">Finalizar (F2)</button>
+        <button id="btn-cancelar" class="action-btn btn-cancel" style="height: 40px;">Cancelar (ESC)</button>
+
+        <div class="shortcuts">
+            <label style="color: #666; font-size: 10px;">Atalhos de Teclado:</label>
+            <ul style="margin-top: 5px; line-height: 1.6;">
+                <li><strong>[ENTER]</strong> Adiciona item</li>
+                <li><strong>[F2]</strong> Concluir Venda</li>
+                <li><strong>[ESC]</strong> Cancelar Tudo</li>
+            </ul>
+        </div>
+    </div>
+</div>

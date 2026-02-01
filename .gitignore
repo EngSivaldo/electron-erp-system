@@ -1,0 +1,24 @@
+# Node
+node_modules/
+npm-debug.log
+
+# Banco de dados
+*.db
+*.sqlite
+*.sqlite3
+
+# Env
+.env
+
+# Build
+dist/
+build/
+out/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log

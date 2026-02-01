@@ -1,0 +1,53 @@
+<style>
+  .finance-grid { flex: 1; overflow-y: auto; background: #fff; border: 1px solid #808080; margin: 10px; }
+  .status-pendente { color: #d32f2f; font-weight: bold; }
+  .status-pago { color: #2e7d32; font-weight: bold; }
+  
+  .filter-bar { 
+      background: #f4f4f4; 
+      padding: 15px; 
+      border-bottom: 1px solid #ccc; 
+      display: flex; 
+      gap: 20px; 
+      align-items: flex-end;
+  }
+</style>
+
+<div class="tabs-bar">
+  <div class="tab active">Financeiro - Contas a Receber</div>
+</div>
+
+<div class="pdv-container">
+  <div class="main-panel">
+      <div class="panel-header">Fluxo de Recebimentos</div>
+      
+      <div class="filter-bar">
+          <div class="field" style="flex: 1;">
+              <label>Data Início</label>
+              <input type="date" id="fin-data-inicio">
+          </div>
+          <div class="field" style="flex: 1;">
+              <label>Data Fim</label>
+              <input type="date" id="fin-data-fim">
+          </div>
+          <button onclick="carregarFinanceiro()" class="action-btn btn-finish" style="padding: 8px 20px; font-size: 12px;">Filtrar</button>
+      </div>
+
+      <div class="finance-grid">
+          <table>
+              <thead>
+                  <tr>
+                      <th>Venda ID</th>
+                      <th>Vencimento</th>
+                      <th>Cliente</th>
+                      <th>Valor (R$)</th>
+                      <th>Status</th>
+                      <th width="10%">Ações</th>
+                  </tr>
+              </thead>
+              <tbody id="finance-table-body">
+                  </tbody>
+          </table>
+      </div>
+  </div>
+</div>

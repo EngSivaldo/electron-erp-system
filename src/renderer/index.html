@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema Integrado - PDV Profissional</title>
+    <style>
+        :root {
+            --bg-win: #d4d0c8;
+            --panel-header: #203e5f;
+            --text-main: #000;
+            --border-light: #fff;
+            --border-dark: #808080;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tahoma', sans-serif; font-size: 11px; }
+        
+        body { background-color: var(--bg-win); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+        /* Barra de Menu Estilo Clássico */
+        .top-menu { 
+            background: #f0f0f0; 
+            border-bottom: 1px solid var(--border-dark); 
+            display: flex; 
+            padding: 2px;
+            box-shadow: inset 1px 1px 0 var(--border-light);
+        }
+
+        .menu-item { 
+            padding: 4px 12px; 
+            border: 1px solid transparent; 
+            cursor: pointer; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            min-width: 70px;
+        }
+
+        .menu-item:hover { background: #e0e0e0; border: 1px solid #999; }
+        .menu-item div { font-size: 18px; margin-bottom: 2px; }
+
+        /* Abas de Navegação */
+        .tabs-bar { background: #ece9d8; padding: 6px 6px 0 6px; border-bottom: 1px solid #aca899; display: flex; }
+        .tab { 
+            background: #f0f0f0; 
+            border: 1px solid #808080; 
+            border-bottom: none; 
+            padding: 6px 20px; 
+            margin-right: 2px; 
+            border-radius: 3px 3px 0 0; 
+            font-weight: bold;
+            color: #444;
+        }
+        .tab.active { background: #fff; color: #000; position: relative; bottom: -1px; }
+
+        /* Área de Conteúdo Principal */
+        .workspace { flex: 1; display: flex; flex-direction: column; background: #fff; }
+        
+        /* Grid Layout para PDV */
+        .pdv-container { display: flex; flex: 1; padding: 10px; gap: 10px; background: #e1e1e1; }
+        
+        .main-panel { flex: 3; display: flex; flex-direction: column; border: 1px solid #808080; background: #fff; }
+        
+        .panel-header { 
+            background: var(--panel-header); 
+            color: white; 
+            padding: 6px 10px; 
+            font-weight: bold; 
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Campos de Entrada */
+        .input-section { background: #f4f4f4; border-bottom: 1px solid #ccc; padding: 15px; }
+        .row { display: flex; gap: 15px; margin-bottom: 10px; }
+        .field { display: flex; flex-direction: column; flex: 1; }
+        label { font-weight: bold; margin-bottom: 4px; color: #333; }
+        
+        input { 
+            border: 1px solid #7f9db9; 
+            padding: 6px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            color: #154273;
+        }
+        input:focus { background-color: #ffffca; border-color: #000; outline: none; }
+
+        /* Tabela Profissional */
+        .grid-container { flex: 1; overflow-y: auto; background: #fff; border: 1px solid #aca899; margin: 10px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #f0f0f0; border: 1px solid #ccc; padding: 8px; text-align: left; position: sticky; top: 0; }
+        td { border-bottom: 1px solid #eee; padding: 8px; font-size: 13px; }
+        tr:nth-child(even) { background: #f9f9f9; }
+
+        /* Painel Lateral e Display de LED */
+        .side-panel { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+        
+        .led-display { 
+            background: #000; 
+            color: #ff3333; 
+            padding: 15px; 
+            border: 4px solid #808080; 
+            text-align: right; 
+            font-family: 'Courier New', monospace;
+            box-shadow: inset 0 0 10px #ff0000;
+        }
+        .led-label { font-size: 12px; color: #888; margin-bottom: 5px; text-align: left; text-transform: uppercase; }
+        .led-value { font-size: 45px; font-weight: bold; line-height: 1; }
+
+        /* Botões de Ação */
+        .action-btn { 
+            padding: 20px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            border: 2px solid; 
+            cursor: pointer; 
+            color: white; 
+            text-transform: uppercase;
+        }
+        .btn-finish { background: #27ae60; border-color: #1e8449; }
+        .btn-cancel { background: #e74c3c; border-color: #c0392b; }
+        .action-btn:active { transform: translateY(2px); filter: brightness(0.9); }
+
+        .shortcuts { background: #f0f0f0; border: 1px solid #808080; padding: 10px; margin-top: auto; }
+        .shortcuts ul { list-style: none; }
+        
+
+        /* Garante que o conteúdo dinâmico não seja sobreposto */
+        #conteudo-dinamico {
+            flex: 1;
+            position: relative; /* Adicione isso */
+            z-index: 1;        /* Adicione isso */
+            overflow-y: auto;
+        }
+
+        /* Garante que os inputs fiquem por cima de tudo e clicáveis */
+        input {
+            position: relative;
+            z-index: 10; 
+            cursor: text;
+        }
+
+        .btn-grid {
+          padding: 2px 8px;
+          cursor: pointer;
+          border: 1px solid #808080;
+          background: #f0f0f0;
+          font-weight: bold;
+          margin: 0 2px;
+          }
+          .btn-del { color: #d32f2f; }
+          .btn-qty { color: #154273; }
+          .btn-grid:hover { background: #e0e0e0; }
+
+
+          .autocomplete-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #808080;
+            z-index: 1000;
+            max-height: 250px;
+            overflow-y: auto;
+            display: none; /* Escondido por padrão */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .suggestion-item {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .suggestion-item:hover, .suggestion-item.selected {
+            background-color: #154273;
+            color: white;
+        }
+
+        .suggestion-item span:last-child {
+            font-weight: bold;
+        }
+          </style>
+</head>
+<body>
+
+    <div class="top-menu">
+        <div class="menu-item" onclick="carregarPagina('dashboard')"><div>🏠</div>Início</div>
+        
+        <div class="menu-item" onclick="carregarPagina('venda')"><div>🛒</div>Vendas</div>
+        
+        <div class="menu-item" onclick="carregarPagina('estoque')"><div>📦</div>Estoque</div>
+        
+        <div class="menu-item" onclick="carregarPagina('financeiro')"><div>💰</div>Financeiro</div>
+        
+        <div class="menu-item" onclick="carregarPagina('clientes')"><div>👥</div>Clientes</div>
+        
+        <div class="menu-item" onclick="carregarPagina('relatorios')"><div>📊</div>Relatórios</div>
+        
+        <div class="menu-item"><div>⚙️</div>Config</div>
+    </div>
+
+    <div id="conteudo-dinamico" class="workspace">
+        </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
